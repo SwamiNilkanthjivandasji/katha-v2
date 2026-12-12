@@ -2,6 +2,10 @@ name: Deploy Katha V2 to test Firebase Hosting
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/firebase-hosting-v2.yml'
 
 permissions:
   contents: read
