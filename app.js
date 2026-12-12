@@ -17,8 +17,8 @@ let personalRefreshTimer = null;
 
 const DB_NAME = 'topic-katha-db';
 const DB_VERSION = 1;
-const FIREBASE_API_KEY = 'REPLACE_WITH_TEST_FIREBASE_API_KEY';
-const FIREBASE_PROJECT_ID = 'REPLACE_WITH_TEST_FIREBASE_PROJECT';
+const FIREBASE_API_KEY = 'AIzaSyCaZYX2JszZBj_ypLCTgax8FH-X2GVAtGs';
+const FIREBASE_PROJECT_ID = 'katha-v2';
 const AUTH_STORAGE_KEY = 'katha_firebase_auth';
 
 // App State
