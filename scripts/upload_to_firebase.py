@@ -23,8 +23,8 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-FIREBASE_API_KEY = "REPLACE_WITH_TEST_FIREBASE_API_KEY"
-FIREBASE_PROJECT_ID = "REPLACE_WITH_TEST_FIREBASE_PROJECT"
+FIREBASE_API_KEY = "AIzaSyCaZYX2JszZBj_ypLCTgax8FH-X2GVAtGs"
+FIREBASE_PROJECT_ID = "katha-v2"
 ROOT = Path(__file__).resolve().parent.parent
 TOPICS_DIR = ROOT / "topics"
 SHASTRA_DIR = ROOT / "shastra"
