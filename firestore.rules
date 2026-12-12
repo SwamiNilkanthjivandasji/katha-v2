@@ -3,10 +3,9 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /kathas/{docId} {
       allow read: if request.auth != null;
-      // Replace YOUR_ADMIN_UID with the exact UID from Firebase Authentication > Users.
-      // No Katha writes are permitted until the UID is configured and rules are deployed.
+      // Only the designated Firebase Authentication administrator can change Katha documents.
       allow create, update, delete: if request.auth != null
-        && request.auth.uid == 'YOUR_ADMIN_UID';
+        && request.auth.uid == 'TqZLTh84jwXFrvqgtBVBb9lgDKF3';
     }
     // Personal notes, reading positions, plans and annotations belong to one account.
     match /users/{userId}/studyData/{recordId} {
