@@ -1,0 +1,13 @@
+docx_input/
+*.docx
+topics/
+shastra/
+firebase-key.json
+.firebase/
+__pycache__/
+*.pyc
+.katha-upload-state.json
+.katha-upload-state.tmp
+.katha-upload-backups/
+test-results/
+node_modules/

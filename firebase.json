@@ -1,0 +1,22 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "firestore.rules",
+      "**/.*",
+      "**/node_modules/**",
+      "docx_input/**",
+      "topics/**",
+      "shastra/**",
+      "scripts/**",
+      "tests/**",
+      "docs/**",
+      "package*.json",
+      "README.md"
+    ]
+  }
+}

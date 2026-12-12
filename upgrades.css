@@ -1,0 +1,24 @@
+.personal-tools-bar { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; align-items:center; }
+.personal-tools-bar button { font:inherit; font-size:.88rem; min-height:38px; }
+.reader-topbar-actions { flex-wrap:wrap; justify-content:flex-end; }
+.reader-topbar-row { gap:8px; }
+.reader-topbar-actions .icon-btn { flex-shrink:0; }
+.upgrade-dialog { width:min(900px,94vw); max-height:88dvh; border:1px solid var(--border-strong); border-radius:18px; padding:0; color:var(--ink-primary); background:var(--bg-surface); box-shadow:var(--shadow-md); font-family:var(--font-ui); }
+.upgrade-dialog::backdrop { background:rgba(20,16,12,.52); }
+.upgrade-dialog-header { position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 20px; border-bottom:1px solid var(--border); background:var(--bg-surface); z-index:2; }
+.upgrade-dialog-header h2 { margin:0; font-size:1.18rem; overflow-wrap:anywhere; }
+.upgrade-dialog-content { padding:18px 20px; overflow-wrap:anywhere; }
+.upgrade-dialog-actions { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
+.upgrade-card { padding:14px; margin:10px 0; border:1px solid var(--border); border-radius:12px; background:var(--bg-page); }
+.upgrade-card h3 { margin:0 0 8px; font-size:1.05rem; }
+.upgrade-card p { margin:6px 0 12px; }
+.upgrade-empty { text-align:center; color:var(--ink-secondary); padding:26px 12px; }
+.source-compare { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.source-version-preview { min-width:0; }
+.source-version-text { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; line-height:1.65; border:1px solid var(--border); border-radius:10px; padding:12px; max-height:42vh; overflow:auto; background:var(--bg-page); }
+.editor-save-status { color:var(--ink-secondary); font-size:.83rem; min-height:1.4em; margin:7px 0 0; }
+.has-pending { border-color:var(--accent)!important; color:var(--accent)!important; }
+.app-update-banner { position:fixed; bottom:14px; left:50%; transform:translateX(-50%); z-index:95; padding:12px 16px; border:1px solid var(--border-strong); border-radius:12px; background:var(--bg-surface); box-shadow:var(--shadow-md); display:flex; align-items:center; gap:12px; width:max-content; max-width:94vw; }
+.app-update-banner[hidden] { display:none; }
+.app-update-banner p { margin:0; }
+@media(max-width:600px) { .source-compare { grid-template-columns:1fr; } .upgrade-dialog-header,.upgrade-dialog-content { padding:14px; } .personal-tools-bar button { font-size:.81rem; padding:7px 10px; } .reader-topbar-actions { gap:4px; } .reader-topbar-actions .icon-btn { width:34px; min-width:34px; } }

@@ -1,0 +1,17 @@
+{
+  "name": "topic-katha",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:unit": "node --test tests/*.test.mjs",
+    "test:python": "python -m unittest discover -s tests -p test_*.py",
+    "test": "npm run test:unit && npm run test:python",
+    "test:browser": "node tests/reader-integration.spec.cjs && node tests/study-browser.spec.cjs"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "6.2.9",
+    "happy-dom": "21.0.4",
+    "playwright": "1.62.1"
+  }
+}

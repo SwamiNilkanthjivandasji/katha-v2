@@ -1,0 +1,92 @@
+.pd-launch {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border-radius: 999px;
+  padding: 8px 13px;
+  min-height: 40px;
+  font: inherit;
+  font-size: .86rem;
+  cursor: pointer;
+}
+.pd-launch:hover { background: var(--bg-hover); }
+.pd-dialog {
+  width: min(820px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.pd-dialog::backdrop { background: rgba(20, 15, 10, .58); }
+.pd-panel { display: flex; flex-direction: column; max-height: calc(100dvh - 36px); }
+.pd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 22px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.pd-header h2 { font-size: 1.2rem; margin: 0; color: var(--accent); }
+.pd-close {
+  border: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  min-width: 42px;
+  min-height: 42px;
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.pd-close:hover { background: var(--bg-hover); }
+.pd-body { padding: 18px 22px 24px; overflow: auto; overscroll-behavior: contain; }
+.pd-account { color: var(--ink-muted); font-size: .82rem; margin: 0 0 8px; overflow-wrap: anywhere; }
+.pd-status { color: var(--accent); font-weight: 700; margin: 8px 0; }
+.pd-detail { color: var(--ink-secondary); font-size: .85rem; line-height: 1.65; overflow-wrap: anywhere; }
+.pd-section { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.pd-section h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ink-primary); }
+.pd-section p { line-height: 1.65; color: var(--ink-secondary); }
+.pd-button {
+  padding: 10px 15px;
+  min-height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg-page);
+  color: var(--accent);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pd-button:hover { background: var(--bg-hover); }
+.pd-button:disabled { opacity: .55; cursor: wait; }
+.pd-button:focus-visible, .pd-close:focus-visible, .pd-launch:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pd-file-label { display: block; margin-bottom: 8px; font-size: .9rem; font-weight: 700; }
+.pd-file { display: block; max-width: 100%; font: inherit; font-size: .85rem; color: var(--ink-primary); }
+.pd-file::file-selector-button { padding: 9px 12px; margin-right: 10px; border: 1px solid var(--border-strong); border-radius: 8px; color: var(--ink-primary); background: var(--bg-page); font: inherit; cursor: pointer; }
+.pd-preview { margin-top: 15px; padding: 16px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--accent-soft); }
+.pd-preview h4 { margin: 0 0 10px; }
+.pd-preview ul { margin: 0 0 12px; padding-left: 22px; }
+.pd-conflict { border: 1px solid var(--border); border-radius: 11px; margin: 12px 0; padding: 13px; }
+.pd-conflict summary { cursor: pointer; font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
+.pd-versions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.pd-versions > div { min-width: 0; }
+.pd-versions h4 { margin: 8px 0; font-size: .85rem; color: var(--ink-secondary); }
+.pd-version-text { margin: 0; max-height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg-page); border-radius: 8px; padding: 12px; font: inherit; font-size: .9rem; line-height: 1.65; }
+.pd-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pd-dialog [hidden] { display: none !important; }
+@media (max-width: 560px) {
+  .pd-dialog { width: calc(100vw - 12px); max-height: calc(100dvh - 12px); border-radius: 14px; }
+  .pd-panel { max-height: calc(100dvh - 16px); }
+  .pd-header { padding: 12px 14px; }
+  .pd-body { padding: 15px 14px 22px; }
+  .pd-versions { grid-template-columns: 1fr; }
+  .pd-actions .pd-button { flex: 1 1 130px; }
+}
