@@ -206,10 +206,21 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--review-conflicts", action="store_true", help="Show local/cloud previews and ask before each replacement")
     parser.add_argument("--delete-stale", action="store_true", help="Explicitly remove cloud files absent locally, with revision checks and backups")
+    parser.add_argument("--topics-dir", type=Path, default=TOPICS_DIR, help="Source topic directory (read-only)")
+    parser.add_argument("--shastra-dir", type=Path, default=SHASTRA_DIR, help="Source scripture directory (read-only)")
+    parser.add_argument("--dry-run", action="store_true", help="Count and validate local files without connecting to Firebase")
     args = parser.parse_args(argv)
-    items = collect_files(TOPICS_DIR, "vishay") + collect_files(SHASTRA_DIR, "shastra")
+    if FIREBASE_PROJECT_ID != "katha-v2":
+        print("Safety stop: this uploader is only for Firebase project katha-v2.")
+        return 2
+    items = collect_files(args.topics_dir, "vishay") + collect_files(args.shastra_dir, "shastra")
+    print(f"Source topics: {args.topics_dir}\nSource shastra: {args.shastra_dir}")
+    print(f"Target Firebase project: {FIREBASE_PROJECT_ID}")
     print(f"Found {len(items)} local Katha files.")
     if not items:
+        return 0
+    if args.dry_run:
+        print("Dry run complete. No Firebase login, writes or deletes were performed.")
         return 0
     try:
         token = sign_in(input("Firebase Email: ").strip(), getpass.getpass("Firebase Password: "))
@@ -286,10 +297,9 @@ def main(argv=None):
         print(f"\nCloud files absent from this local folder: {len(stale)}")
         for doc_id in stale:
             print(f"  - {remote[doc_id]['folderPath']}/{remote[doc_id]['title']}")
-        should_delete = args.delete_stale
-        if not should_delete:
-            should_delete = input("Back up and delete these cloud files? (y/N): ").strip().lower() in {"y", "yes"}
-        if should_delete:
+        if not args.delete_stale:
+            print("Keeping all cloud-only files. Deletion requires --delete-stale explicitly.")
+        if args.delete_stale:
             for doc_id in stale:
                 try:
                     delete_doc(doc_id, token, remote[doc_id]["remoteUpdateTime"], backup_dir)
